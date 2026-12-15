@@ -1,6 +1,6 @@
 [data-dark=false] {
-  --primary: #0795d9;
-  --secondary: #7dd3fc;
+  --primary: #165c2c;
+  --secondary: #5db345;
   --text: #000000;
   --background: #ffffff;
   --background-alt: #fafafa;
@@ -11,8 +11,8 @@
 }
 
 [data-dark=true] {
-  --primary: #0795d9;
-  --secondary: #075985;
+  --primary: #5db345;
+  --secondary: #165c2c;
   --text: #ffffff;
   --background: #181818;
   --background-alt: #1c1c1c;
