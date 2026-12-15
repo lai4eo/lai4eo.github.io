@@ -141,8 +141,8 @@ carries the contributor's own quality flags.
 **Starter Dataset v1.0** is the public slice: a subset of the harmonised database,
 deposited on Zenodo under CC BY 4.0. Free to anyone, no registration, citable by DOI.
 
-**The full database** is open to Consortium members, who get it through the Harvest
-Portal ahead of the Data Paper. Contributing measurements is what makes you a member.
+**The full database** is open to Consortium members, who receive it privately ahead of
+the Data Paper. Contributing measurements is what makes you a member.
 See [Join the Consortium](#join) below.
 
 Contributors' own deposits live in the
@@ -208,7 +208,7 @@ colleague or a head of department.
   This is the main commitment.
 - Deposit your dataset on Zenodo under CC BY 4.0 or CC BY-NC 4.0.
 - Check your institutional, funder and national requirements before sharing.
-- Observe the embargo below, and keep Harvest Portal access inside the Consortium.
+- Observe the embargo below, and keep the full database inside the Consortium.
 
 {% endcapture %}
 

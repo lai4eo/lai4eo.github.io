@@ -8,9 +8,12 @@
 // with `dark=true` and the dark footer switch on, so a band can be dark inside
 // an otherwise light page. Do not delete it.
 // (No literal Liquid tag in this comment - Jekyll renders it and breaks Sass.)
+// Greens sampled from the LAI4EO logo (2026-12-15). #5db345 is 2.6:1 on white,
+// so it is never text on a light ground: marks, rules and tag pills only.
+// The report site (harmonisation session) copies these values.
 [data-dark="false"] {
-  --primary: #0795d9;
-  --secondary: #7dd3fc;
+  --primary: #165c2c;
+  --secondary: #5db345;
   --text: #000000;
   --background: #ffffff;
   --background-alt: #fafafa;
@@ -20,8 +23,8 @@
   --overlay: #00000020;
 }
 [data-dark="true"] {
-  --primary: #0795d9;
-  --secondary: #075985;
+  --primary: #5db345;
+  --secondary: #165c2c;
   --text: #ffffff;
   --background: #181818;
   --background-alt: #1c1c1c;
