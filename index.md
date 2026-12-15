@@ -73,36 +73,45 @@ decades, published or not.
 
 {% capture why %}
 
-### Built for kilometre pixels
-
-The reference collections behind satellite LAI validation were assembled for
-kilometre-scale sensors, and they still reflect that design.
-
-[DIRECT V2.1](https://calvalportal.ceos.org/web/guest/lpv-direct-v2.1), which underlies most product intercomparison, holds 280 LAI values from
-176 sites, averaged over 3&nbsp;km&nbsp;&times;&nbsp;3&nbsp;km so that the footprint
-comfortably exceeds the pixel being validated. Cropland supplies four-fifths of those
-values, but 161 come from China, and only **two were collected after 2017**, the year
-Sentinel-2 reached its two-satellite configuration.
-
-Copernicus [GBOV](https://gbov.land.copernicus.eu/) spans over 150 sites, but only 53 deliver LAI, and it draws on
-permanently instrumented sites rather than field campaigns.
-
-Sentinel-2 and HLS observe cropland at 10 to 30&nbsp;m, where a field-scale measurement
-corresponds to roughly one pixel rather than one part of a large average. At that scale,
-**no comparable reference collection exists** for cropland.
-
 ### The measurements already exist
 
-Research groups across the world hold multi-season LAI field campaigns that at present
-cannot be combined: different protocols, instruments, sampling geometries and
-phenological conventions, and no shared metadata standard.
+Leaf Area Index is used in crop monitoring, yield forecasting, crop and land-surface
+models and evapotranspiration estimation, and it is retrieved from satellite data at
+scales down to decametric pixels.
 
-LAI4EO harmonises them. The atomic record is the **elementary sampling unit (ESU)**,
-carrying standardised geolocation and acquisition time, crop and phenology, LAI value and its
-dispersion, and the instrument, measurement type and protocol used to obtain it.
+Measuring it in a crop is slow, skilled fieldwork. One Monash wheat campaign took 240
+point measurements over two days to describe ten 20&nbsp;m plots
+([Sadeh et al. 2021](https://doi.org/10.1016/j.jag.2020.102260)).
 
-ESU footprints in the current release run from {{ s.esu_area_min }} to
-{{ s.esu_area_max }}&nbsp;m&sup2;, a scale that matches decametric pixels.
+Research groups have already made these measurements, each campaign for its own study. Most of them stay with the group that made them, each in its own
+format and with its own metadata.
+
+### What LAI4EO does with them
+
+LAI4EO collects these measurements, harmonises them into one schema and publishes them,
+with every contributor credited. Contributors send their data in the form it already
+has, and the Consortium does the reformatting.
+
+LAI4EO defines no protocol of its own. It keeps measurements made under any protocol,
+including the CEOS LPV good practice and the ESA FRM4VEG protocols.
+
+LAI4EO complements [GROUNDED EO](https://doi.org/10.1016/j.rse.2025.114797) and
+Copernicus [GBOV](https://gbov.land.copernicus.eu/). They hold measurements made under
+strict requirements, and LAI4EO keeps the many campaigns made under other practices,
+with how each was measured on every row.
+
+Each measurement keeps its own row, tied to the **elementary sampling unit (ESU)** it
+was taken in. The row records the instrument, the quantity reported (LAI, effective LAI,
+PAI or GAI), the number of samples and any spread or uncertainty the contributor
+supplied, so a user can select the data that suit the application. Where campaigns
+differ, the rows record how.
+
+The data can serve the validation of decametric LAI products from Sentinel-2, Landsat
+and HLS, the training of crop-specific retrieval algorithms, the calibration of crop
+models and data assimilation, and preparation for imaging spectroscopy missions such as
+CHIME. For validation they sit beside existing collections such as
+[DIRECT V2.1](https://calvalportal.ceos.org/web/guest/lpv-direct-v2.1), designed for
+kilometre-scale products, with each value averaged over 3&nbsp;km&nbsp;&times;&nbsp;3&nbsp;km.
 
 {% endcapture %}
 
@@ -138,8 +147,10 @@ carries the contributor's own quality flags.
 
 ### How to get it
 
-**Starter Dataset v1.0** is the public slice: a subset of the harmonised database,
+The **Starter Dataset** is the public slice: a subset of the harmonised database,
 deposited on Zenodo under CC BY 4.0. Free to anyone, no registration, citable by DOI.
+Each release is a new version of the same Zenodo record, and the link below always
+opens the latest.
 
 **The full database** is open to Consortium members, who receive it privately ahead of
 the Data Paper. Contributing measurements is what makes you a member.
@@ -156,8 +167,8 @@ stays under its authors' names.
 <div class="hero-buttons">
   {%
     include button.html
-    link="https://doi.org/10.5281/zenodo.21246927"
-    text="Starter Dataset v1.0 on Zenodo"
+    link="https://doi.org/10.5281/zenodo.21246926"
+    text="Starter Dataset on Zenodo"
     icon="fa-solid fa-arrow-right"
     flip=true
   %}
@@ -254,7 +265,8 @@ Analyses of your own data alone are unrestricted, at any time.
 
 ## Who we are
 
-LAI4EO was established by NASA Harvest and CNR-IREA. It runs without funding or
+LAI4EO was established by NASA Harvest and CNR-IREA, and is also part of [GEOGLAM](https://www.geoglam.org/research-development/)'s
+in-situ and Essential Agricultural Variables research and development. It runs without funding or
 administrative structure, and is open to any group willing to share data.
 
 The institutions below host the Core Team, who maintain the harmonised database. They are
