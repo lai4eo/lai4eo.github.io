@@ -60,7 +60,7 @@ to see what the database holds.
 {% capture gap_text %}
 **Help us fill the map.** The current release has {{ s.contributors }} contributors in
 {{ s.countries }} countries, with **no data from Africa, Asia, or the Americas**, and
-nearly four-fifths of records drawn from rice and wheat. If your group holds in-situ LAI
+most records drawn from rice and wheat. If your group holds in-situ LAI
 measurements over agricultural land, they belong here: a single season or several
 decades, published or not.
 {% endcapture %}
@@ -121,10 +121,10 @@ kilometre-scale products, with each value averaged over 3&nbsp;km&nbsp;&times;&n
 
 ## Explore the database {#database}
 
-The harmonised database holds {{ s.measurements }} ESU-level measurements across
-{{ s.sampling_units }} sampling units and {{ s.field_plots }} field plots, gathered at
-{{ s.sites }} sites in {{ s.countries }} countries between {{ s.year_min }} and
-{{ s.year_max }} by {{ s.contributors }} contributing groups.
+The harmonised database holds {{ s.measurements }} measurements across
+{{ s.sampling_units }} sampling units, gathered at {{ s.sites }} sites in
+{{ s.countries }} countries between {{ s.year_min }} and {{ s.year_max }} by
+{{ s.contributors }} contributing groups.
 
 {% capture col1 %}
 
@@ -134,9 +134,9 @@ The harmonised database holds {{ s.measurements }} ESU-level measurements across
 
 **Instruments.** {{ s.instrument_list | join: ", " }}.
 
-**Metadata depth.** BBCH phenology on {{ s.bbch_records }} records, per-ESU standard
-deviation on {{ s.std_records }}, and RTK positions accurate to 0.03&nbsp;m on
-{{ s.rtk_records }}.
+**Metadata depth.** BBCH phenology on {{ s.bbch_records }} records, a standard
+deviation or uncertainty on {{ s.spread_records }}, and RTK positions accurate to
+0.03&nbsp;m on {{ s.rtk_records }}.
 
 Every harmonised record keeps a link back to the contributor's original entry, and
 carries the contributor's own quality flags.

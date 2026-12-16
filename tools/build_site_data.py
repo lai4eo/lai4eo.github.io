@@ -2,7 +2,12 @@
 Regenerate the published site data from a LAI4EO harmonised release.
 
     "…/LAI database/.venv/bin/python" tools/build_site_data.py \
-        ../../Database/private_lai4eo_dataset_YYYY-MM-DD.csv
+        <release dir>/lai4eo_measurements.csv
+
+The release directory is a consortium release of the harmonisation, e.g.
+harmonisation/lai4eo-data/releases/consortium/v1.2/. Beside the measurements
+the script reads lai4eo_contributions.csv (for the licences) and README.md (for
+the release date).
 
 Writes three files, all world-readable once committed:
 
@@ -18,8 +23,9 @@ published is fixed and exhaustive:
 
 Never: an LAI value of any kind including a mean, any date, any per-site year
 range, any coordinate finer than a cluster centroid, any per-measurement row.
-Nothing in this script reads `lai_mean`, `lai_std` or a full `datetime_utc`,
-and that is deliberate — see website/guide/STATE.md, "Settled 2026-09-08".
+Nothing in this script reads `lai`, `lai_e`, `pai_e`, `gai`, `gai_e`, a
+spread value or a full date, only the year, and that is deliberate — see
+website/guide/STATE.md, "Settled 2026-09-08".
 
 Country and site name are DERIVED from Natural Earth, not typed. A hand-typed
 table is how a four-country dataset came to report three. Needs geopandas, so
@@ -44,28 +50,41 @@ CLUSTER_DEG = 0.4
 # put a circle over the right district, far too coarse to be a field.
 CENTROID_DP = 2
 
-# source_id -> contributing institution.
+# organisation prefix of a source_id -> the group name we publish.
+#
+# A source_id is "<organisation>_<contact>_<date received>", and since release
+# v1.2 the contact is often a SURNAME. So the key is only the part before the
+# first underscore: this file is tracked and world-readable, and a contact's
+# name has no business in it. Two contributions from one organisation share
+# one credit line, which is what the published list wants anyway.
 #
 # This is the one field that cannot be derived from anything else, so an
-# unmapped source_id is a hard error, not a fallback. The raw string is
-# "<place>_<firstname>_<ingestion date>": letting it through would publish a
-# contributor's name and a folder date in _data/stats.yaml, which is
-# world-readable on GitHub whether or not any page renders it.
+# unmapped prefix is a hard error, not a fallback: letting the raw source_id
+# through would publish a contributor's name and a date in _data/stats.yaml,
+# which is world-readable on GitHub whether or not any page renders it.
 CONTRIBUTORS = {
-    "CNR-IREA_Francesco_2026-04-23": "CNR-IREA",
-    "Monash_Yuval_2026-03-17": "Monash University",
-    "Harvest_Josef_2026-03-17": "NASA Harvest / SatFarming",
-    "Valencia_Katarzyna_2026-07-28": "University of Valencia",
+    "CNR-IREA": "CNR-IREA",
+    "Monash": "Monash University",
+    "Harvest": "NASA Harvest / SatFarming",
+    "UV-UCG": "University of Valencia",  # unconfirmed, see guide/TODO.md
+    "EOLAB": "EOLAB",  # as on its Zenodo deposit, 10.5281/zenodo.19471764
 }
+
+# A contribution with no licence is not counted anywhere on the site: not in
+# the numbers, not on the map, not in the contributor list. The licence comes
+# from the release's lai4eo_contributions.csv, so the rule names nobody — a
+# group that has not finished joining is theirs to announce, not ours.
+NO_LICENCE = {"", "NOASSERTION"}
 
 # instrument model -> display label
 INSTRUMENTS = {
     "LAI-2000": "LI-COR LAI-2000",
     "LAI-2200": "LI-COR LAI-2200",
-    "LAI-2200c": "LI-COR LAI-2200C",
+    "LAI-2200C": "LI-COR LAI-2200C",
     "LP-80": "AccuPAR LP-80",
     "PocketLAI": "PocketLAI",
     "DHP": "Hemispherical photography",
+    "visual_inspection": "Visual inspection",
 }
 
 # (country, Natural Earth admin-1 name) -> the name we publish instead.
@@ -155,11 +174,23 @@ class Places:
 # ---------------------------------------------------------------- helpers
 
 
-def title_crop(name):
-    """Crop names are inconsistently cased in the source data."""
-    fixes = {"sorgum": "sorghum", "sugarbeet": "sugar beet"}
-    name = name.strip().lower()
-    return fixes.get(name, name)
+def crop_label(term):
+    """The release's crop list is controlled terms: 'sugar_beet' -> 'sugar beet'."""
+    return term.strip().replace("_", " ")
+
+
+def instrument_label(model):
+    """Display label for an instrument model. An unknown one stops the run."""
+    if model not in INSTRUMENTS:
+        raise Stop(f"no display label for instrument {model!r}: add it to INSTRUMENTS")
+    return INSTRUMENTS[model]
+
+
+def contributor(source_id):
+    prefix = source_id.split("_", 1)[0]
+    if prefix not in CONTRIBUTORS:
+        raise Stop(unmapped_source_message(prefix))
+    return CONTRIBUTORS[prefix]
 
 
 def yaml_str(s):
@@ -222,18 +253,13 @@ def cluster_sites(rows, places):
             name = f"{region}, {country}"
 
         crops = collections.Counter(
-            title_crop(r["dominant_species_or_crop"])
-            for r in rs
-            if r["dominant_species_or_crop"].strip()
+            crop_label(r["crop"]) for r in rs if r["crop"].strip()
         )
         instruments = collections.Counter(
-            INSTRUMENTS.get(r["lai_instrument_model"], r["lai_instrument_model"])
-            for r in rs
-            if r["lai_instrument_model"].strip()
+            instrument_label(r["instrument"]) for r in rs if r["instrument"].strip()
         )
         for src in {r["source_id"] for r in rs}:
-            if src not in CONTRIBUTORS:
-                raise Stop(unmapped_source_message(src))
+            contributor(src)
 
         sites.append({
             "name": name,
@@ -261,14 +287,15 @@ def cluster_sites(rows, places):
     return sorted(sites, key=lambda s: -s["count"]), unused
 
 
-def unmapped_source_message(src):
+def unmapped_source_message(prefix):
     return (
-        f"unmapped source_id: {src!r}\n"
-        "  Add it to CONTRIBUTORS near the top of this script and re-run.\n"
+        f"unmapped organisation: {prefix!r}\n"
+        "  Add it to CONTRIBUTORS near the top of this script, with the name\n"
+        "  the group wants to be credited by, and re-run.\n"
         "  Do NOT work around this. A source_id is\n"
-        "  '<place>_<firstname>_<ingestion date>', and _data/stats.yaml is\n"
-        "  world-readable on GitHub — the fallback this replaced would have\n"
-        "  published a contributor's name and a folder date."
+        "  '<organisation>_<contact>_<date received>', and _data/stats.yaml is\n"
+        "  world-readable on GitHub — a fallback would publish a contributor's\n"
+        "  name and a date."
     )
 
 
@@ -279,19 +306,20 @@ def build_stats(rows, sites):
     def filled(key):
         return [r[key] for r in rows if r.get(key, "").strip()]
 
-    crops = sorted({title_crop(c) for c in filled("dominant_species_or_crop")})
-    instruments = sorted({INSTRUMENTS.get(i, i) for i in filled("lai_instrument_model")})
+    crops = sorted({crop_label(c) for c in filled("crop")})
+    instruments = sorted({instrument_label(i) for i in filled("instrument")})
     countries = sorted({s["country"] for s in sites})
-    contributors = sorted({CONTRIBUTORS[s] for s in filled("source_id")})
+    contributors = sorted({contributor(s) for s in filled("source_id")})
     # the global span only. A per-site year range narrows a campaign to one
-    # group's field season, which is theirs to disclose, not ours.
-    years = sorted({d[:4] for d in filled("datetime_utc")})
-    areas = [float(v) for v in filled("esu_area")]
+    # group's field season, which is theirs to disclose, not ours. date_local,
+    # not datetime_utc: the UTC column is empty wherever no time was recorded.
+    years = sorted({d[:4] for d in filled("date_local")})
+    # a row counts once however many spread or uncertainty columns it fills
+    spread = ("lai_e_sd", "pai_e_unc", "gai_unc", "gai_e_unc")
 
     return {
         "measurements": len(rows),
         "sampling_units": len(set(filled("esu_id"))),
-        "field_plots": len(set(filled("plot_id"))),
         "crops": len(crops),
         "instruments": len(instruments),
         "countries": len(countries),
@@ -299,10 +327,8 @@ def build_stats(rows, sites):
         "sites": len(sites),
         "year_min": years[0],
         "year_max": years[-1],
-        "esu_area_min": min(areas),
-        "esu_area_max": max(areas),
-        "bbch_records": len(filled("phenology_stage")),
-        "std_records": len(filled("lai_std")),
+        "bbch_records": sum(1 for r in rows if r.get("phenology_method") == "BBCH"),
+        "spread_records": sum(1 for r in rows if any(r.get(k, "").strip() for k in spread)),
         "rtk_records": sum(1 for r in rows if r.get("gps_protocol", "").strip() == "RTK"),
     }, crops, instruments, countries, contributors
 
@@ -372,20 +398,53 @@ def render_json(sites):
 # ---------------------------------------------------------------- main
 
 
+def read_csv(path):
+    return list(csv.DictReader(path.open(newline="", encoding="utf-8")))
+
+
+def licensed_rows(rows, contributions_csv):
+    """Drop every row of a contribution that has no licence. Says how many."""
+    if not contributions_csv.exists():
+        raise Stop(f"missing {contributions_csv.name} beside the measurements: "
+                   "without it the licences cannot be checked")
+    licence = {c["source_id"]: c["license"].strip() for c in read_csv(contributions_csv)}
+    missing = {r["source_id"] for r in rows} - set(licence)
+    if missing:
+        raise Stop(f"{len(missing)} source_id(s) in the measurements are not in "
+                   f"{contributions_csv.name}, so their licence is unknown")
+    kept = [r for r in rows if licence[r["source_id"]] not in NO_LICENCE]
+    held = {r["source_id"] for r in rows} - {r["source_id"] for r in kept}
+    return kept, len(held), len(rows) - len(kept)
+
+
+def release_date(release_dir):
+    """The date in the release README, else 'unknown'. Never a file name."""
+    readme = release_dir / "README.md"
+    text = readme.read_text(encoding="utf-8") if readme.exists() else ""
+    match = re.search(r"Release date: (\d{4}-\d{2}-\d{2})", text)
+    return match.group(1) if match else "unknown"
+
+
 def main(csv_path, geo_dir=None):
     csv_path = Path(csv_path)
     if not csv_path.exists():
         raise Stop(f"no such release: {csv_path}")
-    # the shapefiles live beside the release, in Database/misc/
-    geo_dir = Path(geo_dir) if geo_dir else csv_path.parent / "misc"
-    # the release date, not the file name. The generated files are committed,
-    # and "private_lai4eo_dataset_….csv" is not ours to advertise.
-    match = re.search(r"\d{4}-\d{2}-\d{2}", csv_path.stem)
-    release = match.group(0) if match else "unknown"
+    release_dir = csv_path.parent
+    # the Natural Earth shapefiles live in Database/misc/, beside the old
+    # private CSVs; the harmonisation tree sits next to Database/
+    if geo_dir:
+        geo_dir = Path(geo_dir)
+    else:
+        lai_root = next(p for p in csv_path.resolve().parents
+                        if (p / "Database" / "misc").exists() or p == p.parent)
+        geo_dir = lai_root / "Database" / "misc"
+    release = release_date(release_dir)
 
-    rows = list(csv.DictReader(csv_path.open(newline="", encoding="utf-8")))
+    rows = read_csv(csv_path)
     if not rows:
         raise Stop(f"{csv_path.name} has no rows")
+    rows, held_sources, held_rows = licensed_rows(
+        rows, release_dir / "lai4eo_contributions.csv")
 
     places = Places(geo_dir)
     sites, unused = cluster_sites(rows, places)
@@ -402,6 +461,9 @@ def main(csv_path, geo_dir=None):
 
     print(f"source: {csv_path.name} -> release {release} "
           f"({stats['measurements']} measurements)")
+    if held_sources:
+        print(f"held back: {held_sources} contribution(s) without a licence, "
+              f"{held_rows} measurements - not counted anywhere")
     print(f"wrote _data/stats.yaml    {stats['countries']} countries, "
           f"{stats['crops']} crops, {stats['contributors']} contributors")
     print(f"wrote _data/sites.yaml    {len(sites)} sites")
