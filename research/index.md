@@ -8,7 +8,7 @@ title: Research
 
 ## The LAI4EO dataset
 
-{% include citation.html lookup="doi:10.5281/zenodo.21246927" %}
+{% include citation.html lookup="doi:10.5281/zenodo.21246926" %}
 
 {% include section.html %}
 

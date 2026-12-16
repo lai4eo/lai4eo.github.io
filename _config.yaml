@@ -1,7 +1,7 @@
 # site properties and page defaults
 title: LAI4EO
 subtitle: by NASA Harvest and CNR-IREA
-description: LAI4EO is a consortium that solicits in-situ LAI measurements from around the world for Earth Observation applications
+description: LAI4EO is an open consortium that brings in-situ Leaf Area Index measurements over cropland together in one harmonised database, with every contributor credited
 header: images/background.png
 footer: images/background.png
 proofer: false

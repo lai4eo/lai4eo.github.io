@@ -20,7 +20,7 @@
 
 # --- LAI4EO datasets ---
 
-- id: doi:10.5281/zenodo.21246927
+- id: doi:10.5281/zenodo.21246926
   type: data
   title: LAI4EO Starter Dataset
   authors:
@@ -34,7 +34,7 @@
     - Sheila Baber
   publisher: Zenodo
   date: "2026-07-07"
-  link: https://doi.org/10.5281/zenodo.21246927
+  link: https://doi.org/10.5281/zenodo.21246926
 
 # --- Publications ---
 

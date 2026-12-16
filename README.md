@@ -3,8 +3,8 @@
 The website of the LAI4EO consortium, live at
 **[lai4eo.github.io](https://lai4eo.github.io)**.
 
-LAI4EO harmonises in-situ Leaf Area Index measurements over cropland into a free
-reference database for validating Sentinel-2-era satellite products.
+LAI4EO brings in-situ Leaf Area Index measurements over cropland together in one
+harmonised, open database, with every contributor credited.
 
 - **Maintaining the site — [MAINTAINING.md](MAINTAINING.md).** How to refresh the
   map and counters after a data release, update citations, add team members and

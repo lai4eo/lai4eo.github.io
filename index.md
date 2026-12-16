@@ -9,14 +9,15 @@ layout: default
 <div class="page-hero" style="background-image: url('{{ "images/background.jpg" | relative_url }}')">
   <div class="page-hero-inner">
     <!-- non-breaking hyphen: keeps "leaf-area" on one line, so the title
-     wraps after "crop" instead of splitting the compound -->
-    <h1>Harmonising global crop leaf&#8209;area measurements</h1>
+     never splits the compound -->
+    <h1>Harmonising crop leaf&#8209;area measurements</h1>
     <p>
-      LAI4EO is an open consortium harmonising in-situ <strong>Leaf Area Index</strong>
-      measurements over cropland into a <strong>free reference database</strong> for
-      validating Sentinel-2-era satellite products. Contributors keep ownership of their
-      data. The reference collections behind satellite LAI validation were built for
-      kilometre pixels; this one is built for ten-metre ones.
+      <strong>Leaf Area Index</strong> is used in crop monitoring, yield forecasting, crop
+      models and satellite validation, and measuring it in the field is costly. Research
+      groups already hold these measurements, most used for a single study. LAI4EO is
+      an open consortium that harmonises them into one database, crediting every
+      contributor and recording how each row was measured. Contributors keep ownership
+      of their data.
     </p>
   </div>
 </div>
@@ -61,8 +62,8 @@ to see what the database holds.
 **Help us fill the map.** The current release has {{ s.contributors }} contributors in
 {{ s.countries }} countries, with **no data from Africa, Asia, or the Americas**, and
 most records drawn from rice and wheat. If your group holds in-situ LAI
-measurements over agricultural land, they belong here: a single season or several
-decades, published or not.
+measurements over cropland, including orchards and vineyards, or over the grassland and
+pasture beside it, they belong here: a single season or several decades, published or not.
 {% endcapture %}
 
 {% include alert.html type="tip" content=gap_text %}
@@ -237,9 +238,10 @@ colleague or a head of department.
    full database.
 
 {% capture embargo %}
-**On the embargo.** Until the Consortium's first Data Paper is published, contributors
-agree not to publish analyses that *combine* data from two or more contributors.
-Analyses of your own data alone are unrestricted, at any time.
+**On the embargo.** Until the Consortium's first Data Paper has been published online,
+members agree not to publish or publicly present any analysis that draws on data from
+two or more contributors to the database. Analyses based solely on your own contributed
+dataset are unrestricted, at any time.
 {% endcapture %}
 
 {% include alert.html type="info" content=embargo %}

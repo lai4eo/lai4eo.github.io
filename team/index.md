@@ -17,10 +17,11 @@ acknowledged as a member of the Consortium.
 
 {% capture join_text %}
 
-**Your group belongs here.** If you hold in-situ LAI measurements over
-agricultural land &mdash; a single season or several decades, published or not
-&mdash; contributing them makes your group a member of the Consortium and gives
-you access to the full harmonised database.
+**Your group belongs here.** If you hold in-situ LAI measurements over cropland,
+including orchards and vineyards, or over the grassland and pasture beside it,
+contributing them makes your group a member of the Consortium and gives you access to
+the full harmonised database. A single season counts, and so do several decades,
+published or not.
 
 {% endcapture %}
 
