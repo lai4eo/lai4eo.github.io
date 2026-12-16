@@ -17,10 +17,11 @@
 
   Note: images/logo-cnr.png and images/logo-irea.png are dark marks on an OPAQUE
   white background, unlike the LAI4EO and Harvest files which are transparent.
-  images/logo-lai4eo.png is the badge only, cut from the 2026-12-15 logo; the
+  images/logo-lai4eo.svg is the badge only, traced from the 2026-12-15 logo; the
   "LAI4EO" under the badge in the source file is replaced by the HTML wordmark.
-  That is fine while the header stays light. If a dark header is ever revisited,
-  those two need transparent replacements first.
+  Its leaf and orbit gaps are transparent cut-outs, so they show whatever is
+  behind the header. That is fine while the header stays light. If a dark header
+  is ever revisited, the CNR and IREA files need transparent replacements first.
 {% endcomment %}
 
 <header class="masthead">
@@ -29,7 +30,7 @@
     <div class="masthead-left">
       <a href="{{ "/" | relative_url }}" class="masthead-brand" data-tooltip="Home">
         <img
-          src="{{ "images/logo-lai4eo.png" | relative_url }}"
+          src="{{ "images/logo-lai4eo.svg" | relative_url }}"
           alt="LAI4EO"
           class="brand-logo"
         >
